@@ -56,6 +56,7 @@ const breadcrumbs = [{ title: 'Ajustes del sitio', href: '/admin/settings' }];
 
 const form = useForm<Record<string, any>>({
     site_name: props.settings.site_name ?? '',
+    app_name: props.settings.app_name ?? '',
     phone_display: props.settings.phone_display ?? '',
     phone_link: props.settings.phone_link ?? '',
     whatsapp_url: props.settings.whatsapp_url ?? '',
@@ -166,6 +167,12 @@ const cerrado = computed(() => props.settings.under_construction === '1');
 
 const textFields: { key: string; label: string; placeholder?: string; hint?: string }[] = [
     { key: 'site_name', label: 'Nombre del sitio' },
+    {
+        key: 'app_name',
+        label: 'Nombre de la app',
+        placeholder: 'Meditar ZN',
+        hint: 'El que aparece debajo del ícono al instalarla en el celular. Entran unos 12 caracteres; vacío, usa el nombre del sitio.',
+    },
     { key: 'phone_display', label: 'Teléfono (como se muestra)', placeholder: '341 6 989430' },
     { key: 'phone_link', label: 'Enlace del teléfono', placeholder: 'tel:+543416989430' },
     {
