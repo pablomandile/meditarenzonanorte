@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\SiteMeta;
 use Illuminate\Contracts\View\View;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
@@ -29,6 +30,7 @@ class ManualController extends Controller
         $pdf = self::dir('manual.pdf');
 
         return view('manual', [
+            'siteName' => SiteMeta::siteName(),
             'updatedAt' => now()->setTimestamp(filemtime(resource_path('views/manual.blade.php')))->locale('es')->translatedFormat('j \d\e F \d\e Y'),
             'hasPdf' => is_file($pdf),
         ]);
@@ -52,9 +54,12 @@ class ManualController extends Controller
         return response()->download($path, self::pdfName());
     }
 
-    /** "Manual del panel - Meditar en Zona Norte.pdf", con el nombre de cada sitio. */
+    /**
+     * "Manual del panel - Meditación Kadampa en Zona Norte.pdf": el nombre del sitio
+     * de Ajustes, no APP_NAME (que en producción es otro).
+     */
     public static function pdfName(): string
     {
-        return 'Manual del panel - '.config('app.name').'.pdf';
+        return 'Manual del panel - '.SiteMeta::siteName().'.pdf';
     }
 }

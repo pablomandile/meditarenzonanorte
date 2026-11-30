@@ -53,7 +53,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <title>Manual del panel · {{ config('app.name') }}</title>
+    <title>Manual del panel · {{ $siteName }}</title>
     <link rel="icon" href="/favicon.ico">
     <style>
         :root {
@@ -296,7 +296,7 @@
         </div>
 
         <header class="portada">
-            <p class="marca">{{ config('app.name') }}</p>
+            <p class="marca">{{ $siteName }}</p>
             <h1>Manual del panel de administración</h1>
             <p>Cómo cargar y mantener el contenido del sitio, sección por sección.</p>
             <p>Actualizado el {{ $updatedAt }}.</p>
