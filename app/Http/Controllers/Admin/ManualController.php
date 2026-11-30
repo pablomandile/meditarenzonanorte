@@ -49,6 +49,12 @@ class ManualController extends Controller
 
         abort_unless(is_file($path), 404);
 
-        return response()->download($path, 'Manual del panel - Meditar en Zona Norte.pdf');
+        return response()->download($path, self::pdfName());
+    }
+
+    /** "Manual del panel - Meditar en Zona Norte.pdf", con el nombre de cada sitio. */
+    public static function pdfName(): string
+    {
+        return 'Manual del panel - '.config('app.name').'.pdf';
     }
 }

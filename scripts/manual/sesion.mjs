@@ -13,7 +13,12 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-export const BASE = (process.env.MANUAL_URL ?? 'http://meditarenzn.test').replace(/\/$/, '');
+
+const ENV = readFileSync(resolve(ROOT, '.env'), 'utf8');
+
+/** El sitio local de esta copia (Zona Norte, Zona Oeste…): el APP_URL del .env. */
+const appUrl = ENV.match(/^APP_URL=["']?([^"'\s]+)/m)?.[1];
+export const BASE = (process.env.MANUAL_URL ?? appUrl ?? 'http://localhost').replace(/\/$/, '');
 
 const EMAIL = 'manual-capturas@local.test';
 
@@ -24,7 +29,7 @@ function verificarEntornoLocal() {
         throw new Error(`El manual se genera sólo contra el sitio local, no contra ${host}.`);
     }
 
-    if (!/^APP_ENV=local\s*$/m.test(readFileSync(resolve(ROOT, '.env'), 'utf8'))) {
+    if (!/^APP_ENV=local\s*$/m.test(ENV)) {
         throw new Error('El .env no es APP_ENV=local: no se crea el usuario descartable.');
     }
 }

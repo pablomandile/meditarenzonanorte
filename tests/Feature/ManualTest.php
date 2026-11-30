@@ -35,7 +35,7 @@ class ManualTest extends TestCase
         $this->actingAs(User::factory()->create())
             ->get('/admin/manual/pdf')
             ->assertOk()
-            ->assertDownload('Manual del panel - Meditar en Zona Norte.pdf');
+            ->assertDownload(ManualController::pdfName());
     }
 
     public function test_a_capture_is_served_only_by_its_exact_name(): void

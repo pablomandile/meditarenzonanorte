@@ -330,7 +330,7 @@
 
             <h3 id="entrar">Entrar al panel</h3>
             <ol>
-                <li>Abrí la dirección del sitio y agregale <strong>/login</strong> al final (por ejemplo, <em>meditarenzonanorte.org/login</em>).</li>
+                <li>Abrí el sitio en el navegador y agregale <strong>/login</strong> al final de la dirección.</li>
                 <li>Escribí tu email y tu contraseña, o tocá <span class="boton-ui">Continuar con Google</span> si tu cuenta de Google está habilitada.</li>
                 <li>Al entrar llegás a la lista de <strong>Páginas</strong>.</li>
             </ol>
